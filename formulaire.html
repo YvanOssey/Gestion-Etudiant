@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire étudiant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-4">
+
+<div class="max-w-lg mx-auto">
+    <!-- Bouton retour -->
+    <a href="index.html" 
+       class="inline-block mb-6 bg-gray-700 hover:bg-gray-800 text-white px-4 py-2 rounded">
+        ⬅ Retour
+    </a>
+
+    <!-- Carte du formulaire -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h1 class="text-2xl font-bold mb-6 text-center">➕ Inscrire un étudiant</h1>
+        
+        <!-- Message -->
+        <div id="message" class="hidden mb-4 p-3 rounded"></div>
+        
+        <!-- Formulaire -->
+        <form id="formEtudiant" class="space-y-4">
+            <!-- Nom -->
+            <div>
+                <label class="block text-sm font-medium mb-1">Nom *</label>
+                <input type="text" 
+                       name="nom" 
+                       placeholder="Votre nom"
+                       class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue-500"
+                       required>
+            </div>
+            
+            <!-- Prénom -->
+            <div>
+                <label class="block text-sm font-medium mb-1">Prénom *</label>
+                <input type="text" 
+                       name="prenom" 
+                       placeholder="Votre prénom"
+                       class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue-500"
+                       required>
+            </div>
+            
+            <!-- Matricule -->
+            <div>
+                <label class="block text-sm font-medium mb-1">Matricule *</label>
+                <input type="text" 
+                       name="matricule" 
+                       placeholder="Ex: ET2024001"
+                       class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue-500"
+                       required>
+            </div>
+            
+            <!-- Date de naissance -->
+            <div>
+                <label class="block text-sm font-medium mb-1">Date de naissance</label>
+                <input type="date" 
+                       name="date_naissance"
+                       class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue-500">
+            </div>
+            
+            <!-- Filière -->
+            <div>
+                <label class="block text-sm font-medium mb-1">Filière</label>
+                <input type="text" 
+                       name="filiere" 
+                       placeholder="Ex: Informatique"
+                       class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue-500">
+            </div>
+            
+            <!-- Photo -->
+            <div>
+                <label class="block text-sm font-medium mb-1">Photo</label>
+                <input type="file" 
+                       name="photo"
+                       accept="image/*"
+                       class="w-full border border-gray-300 rounded px-3 py-2">
+            </div>
+            
+            <!-- Bouton -->
+            <div class="pt-4">
+                <button type="submit" 
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded transition">
+                    Enregistrer l'étudiant
+                </button>
+            </div>
+        </form>
+        
+        <!-- Informations -->
+        <div class="mt-6 p-3 bg-blue-50 rounded text-sm text-blue-700">
+            <p class="font-semibold">💡 Information</p>
+            <p>Les champs marqués d'un * sont obligatoires.</p>
+            <p class="mt-1">Après l'enregistrement, vous serez redirigé vers la liste des étudiants.</p>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Carte étudiante</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-4">
+
+<div class="max-w-lg mx-auto">
+    <!-- Navigation -->
+    <div class="mb-6 flex justify-between">
+        <a href="liste.html" 
+           class="bg-gray-700 hover:bg-gray-800 text-white px-4 py-2 rounded">
+            ⬅ Retour
+        </a>
+        <button onclick="window.print()" 
+                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+            🖨️ Imprimer
+        </button>
+    </div>
+    
+    <!-- Carte (chargée dynamiquement) -->
+    <div id="cartes" class="text-center">
+        <div class="inline-block animate-spin rounded-full h-8 w-8 border-2 border-blue-500 border-t-transparent"></div>
+        <p class="mt-2 text-gray-600">Chargement de la carte...</p>
+    </div>
+    
+    <!-- Message d'erreur -->
+    <div id="message" class="mt-4 hidden p-3 rounded"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

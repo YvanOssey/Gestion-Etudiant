@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des étudiants</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- Pour les icônes -->
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+<header class="bg-blue-600 text-white p-4 text-center text-xl font-bold shadow-lg">
+    📋 Liste des étudiants
+</header>
+
+<div class="max-w-6xl mx-auto mt-6 px-4">
+    
+    <!-- Bouton retour -->
+    <a href="index.html" class="inline-block mb-4 bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-900 transition" aria-label="Retour à la page d'accueil">
+        ⬅ Retour
+    </a>
+
+    <!-- Barre de recherche -->
+    <div class="mb-4">
+        <input type="text" id="searchInput" placeholder="Rechercher un étudiant..." class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+    </div>
+
+    <!-- Indicateur de chargement -->
+    <div id="loading" class="hidden text-center py-4">
+        <i class="fas fa-spinner fa-spin text-blue-600"></i> Chargement...
+    </div>
+
+    <!-- Messages de feedback -->
+    <div id="message" class="mb-4 hidden p-3 rounded"></div>
+
+    <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+        <div class="overflow-x-auto"> <!-- Pour responsivité sur mobile -->
+            <table class="w-full border-collapse">
+                <thead class="bg-blue-600 text-white">
+                    <tr>
+                        <th class="py-3 px-4 cursor-pointer hover:bg-blue-700" onclick="trierPar('nom')">Nom <i class="fas fa-sort"></i></th>
+                        <th class="py-3 px-4 cursor-pointer hover:bg-blue-700" onclick="trierPar('prenom')">Prénom <i class="fas fa-sort"></i></th>
+                        <th class="py-3 px-4 cursor-pointer hover:bg-blue-700" onclick="trierPar('matricule')">Matricule <i class="fas fa-sort"></i></th>
+                        <th class="py-3 px-4 cursor-pointer hover:bg-blue-700" onclick="trierPar('filiere')">Filière <i class="fas fa-sort"></i></th>
+                        <th class="py-3 px-4 cursor-pointer hover:bg-blue-700" onclick="trierPar('date_ajout')">Date d'ajout <i class="fas fa-sort"></i></th>
+                        <th class="py-3 px-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="listeEtudiants" class="text-gray-700">
+                    <!-- Rempli via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pagination simple -->
+    <div id="pagination" class="mt-4 flex justify-center space-x-2 hidden">
+        <button id="prevPage" class="bg-gray-300 px-3 py-1 rounded disabled:opacity-50" disabled>Précédent</button>
+        <span id="pageInfo"></span>
+        <button id="nextPage" class="bg-gray-300 px-3 py-1 rounded disabled:opacity-50" disabled>Suivant</button>
+    </div>
+</div>
+
+<!-- Modal de confirmation de suppression -->
+<div id="deleteModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded shadow-lg max-w-sm w-full">
+        <h3 class="text-lg font-bold mb-4">Confirmer la suppression</h3>
+        <p class="mb-4">Voulez-vous vraiment supprimer cet étudiant ?</p>
+        <div class="flex justify-end space-x-2">
+            <button id="cancelDelete" class="bg-gray-300 px-4 py-2 rounded">Annuler</button>
+            <button id="confirmDelete" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Supprimer</button>
+        </div>
+    </div>
+</div>
+
+
+
+<script src="script.js"></script> <!-- Lien vers le JS externe -->
+</body>
+</html>

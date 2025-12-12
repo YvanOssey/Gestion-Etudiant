@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion Étudiants</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+<!-- En-tête -->
+<header class="bg-gradient-to-r from-purple-600 to-purple-700 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-6">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-cogs text-3xl mr-3"></i>
+                <div>
+                    <h1 class="text-2xl font-bold">⚙️ Gestion des étudiants</h1>
+                    <p class="text-purple-100">Panel d'administration complet</p>
+                </div>
+            </div>
+            
+            <div class="flex space-x-3">
+                <a href="index.html" 
+                   class="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center">
+                    <i class="fas fa-home mr-2"></i> Accueil
+                </a>
+                <a href="liste.html" 
+                   class="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center">
+                    <i class="fas fa-list mr-2"></i> Vue simple
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Contrôles rapides -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <button onclick="exportToCSV()" 
+                class="bg-white border border-gray-200 p-4 rounded-xl hover:bg-gray-50 transition-all duration-200 flex items-center justify-center group">
+            <div class="bg-green-100 p-3 rounded-lg mr-4 group-hover:bg-green-200 transition-colors duration-200">
+                <i class="fas fa-file-export text-green-600"></i>
+            </div>
+            <div class="text-left">
+                <p class="font-semibold text-gray-800">Exporter CSV</p>
+                <p class="text-sm text-gray-500">Télécharger la liste</p>
+            </div>
+        </button>
+        
+        <button onclick="printList()" 
+                class="bg-white border border-gray-200 p-4 rounded-xl hover:bg-gray-50 transition-all duration-200 flex items-center justify-center group">
+            <div class="bg-blue-100 p-3 rounded-lg mr-4 group-hover:bg-blue-200 transition-colors duration-200">
+                <i class="fas fa-print text-blue-600"></i>
+            </div>
+            <div class="text-left">
+                <p class="font-semibold text-gray-800">Imprimer</p>
+                <p class="text-sm text-gray-500">Version imprimable</p>
+            </div>
+        </button>
+        
+        <button onclick="showStats()" 
+                class="bg-white border border-gray-200 p-4 rounded-xl hover:bg-gray-50 transition-all duration-200 flex items-center justify-center group">
+            <div class="bg-purple-100 p-3 rounded-lg mr-4 group-hover:bg-purple-200 transition-colors duration-200">
+                <i class="fas fa-chart-bar text-purple-600"></i>
+            </div>
+            <div class="text-left">
+                <p class="font-semibold text-gray-800">Statistiques</p>
+                <p class="text-sm text-gray-500">Voir les stats</p>
+            </div>
+        </button>
+        
+        <button onclick="location.href='formulaire.html'" 
+                class="bg-gradient-to-r from-green-500 to-green-600 text-white p-4 rounded-xl hover:from-green-600 hover:to-green-700 transition-all duration-200 flex items-center justify-center group shadow-md">
+            <i class="fas fa-plus text-xl mr-3"></i>
+            <div class="text-left">
+                <p class="font-semibold">Nouvel étudiant</p>
+                <p class="text-sm text-green-100">Ajouter un profil</p>
+            </div>
+        </button>
+    </div>
+
+    <!-- Tableau -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gradient-to-r from-purple-600 to-purple-700 text-white">
+                    <tr>
+                        <th class="py-4 px-6 text-left">Nom</th>
+                        <th class="py-4 px-6 text-left">Prénom</th>
+                        <th class="py-4 px-6 text-left">Matricule</th>
+                        <th class="py-4 px-6 text-left">Filière</th>
+                        <th class="py-4 px-6 text-left">Date d'ajout</th>
+                        <th class="py-4 px-6 text-left">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="listeActions" class="divide-y divide-gray-200">
+                    <!-- Rempli dynamiquement -->
+                    <tr>
+                        <td colspan="6" class="text-center py-8 text-gray-500">
+                            <i class="fas fa-spinner fa-spin text-2xl mb-3 block"></i>
+                            Chargement des données...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Message d'état -->
+    <div id="message" class="mt-4 hidden"></div>
+</main>
+
+<!-- Modal de suppression -->
+<div id="deleteModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-md w-full">
+        <div class="p-6">
+            <div class="flex items-center mb-4">
+                <div class="bg-red-100 p-3 rounded-lg mr-4">
+                    <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800">Confirmer la suppression</h3>
+                    <p class="text-gray-600 mt-1">Cette action est irréversible</p>
+                </div>
+            </div>
+            
+            <p class="mb-6 text-gray-700">Voulez-vous vraiment supprimer cet étudiant ? Toutes les données associées seront perdues.</p>
+            
+            <div class="flex justify-end space-x-3">
+                <button id="cancelDelete" 
+                        class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                    Annuler
+                </button>
+                <button id="confirmDelete" 
+                        class="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors duration-200">
+                    Supprimer définitivement
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+// Fonctions spécifiques à cette page
+function exportToCSV() {
+    showMessage('Export CSV en cours de développement...', 'info');
+}
+
+function printList() {
+    window.print();
+}
+
+function showStats() {
+    showMessage('Statistiques en cours de développement...', 'info');
+}
+</script>
+</body>
+</html>
